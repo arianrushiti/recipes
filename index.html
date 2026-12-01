@@ -158,6 +158,15 @@
         box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
       }
       .fav[aria-pressed="true"] { color: var(--accent); }
+
+      /* Weekly recipes */
+      .week-section { margin-top: 28px; }
+      .week-section h2 {
+        font-family: ui-serif, "New York", Georgia, serif;
+        font-size: 1.7rem; margin: 0 0 4px; font-weight: 700;
+      }
+      .week-section h3 { font-size: 1.1rem; color: var(--ink-soft); margin: 0; font-weight: 600; }
+      .week-section .cards { margin-top: 16px; }
     </style>
   </head>
   <body>
@@ -166,6 +175,72 @@
         <div class="index-head">
           <h1>Recipes</h1>
         </div>
+        <section class="week-section" aria-label="Weekly recipes">
+          <h2>Weekly Recipes</h2>
+          <h3>Week of Nov 30</h3>
+          <div class="cards">
+            <div class="card-wrap" data-slug="marinated-broccoli-and-crispy-tofu-bowls" data-title="marinated broccoli and crispy tofu bowls" data-difficulty="easy">
+              <a class="card" href="marinated-broccoli-and-crispy-tofu-bowls.html">
+                <img src="https://lh3.googleusercontent.com/d/17crShFpkjd8AGuvXhXQuQagC8HvfaN0n=w1600" alt="Rice bowl with crispy tofu, marinated broccoli and edamame" />
+                <div class="card-body">
+                  <h2>Marinated Broccoli and Crispy Tofu Bowls</h2>
+                  <p class="card-meta">Monday · 25 min total · Serves 2 · Easy</p>
+                </div>
+              </a>
+              <button type="button" class="fav" data-slug="marinated-broccoli-and-crispy-tofu-bowls" aria-pressed="false" aria-label="Save Marinated Broccoli and Crispy Tofu Bowls to favorites">☆</button>
+            </div>
+            <div class="card-wrap" data-slug="white-bean-shakshuka" data-title="white bean shakshuka" data-difficulty="easy">
+              <a class="card" href="white-bean-shakshuka.html">
+                <img src="https://lh3.googleusercontent.com/d/1e971BGgu8_ehv0LskUHAvhbkFD-SSYCE=w1600" alt="Shakshuka with poached eggs, white beans and feta in a pan" />
+                <div class="card-body">
+                  <h2>White Bean Shakshuka</h2>
+                  <p class="card-meta">Tuesday · 20 min total · Serves 2 · Easy</p>
+                </div>
+              </a>
+              <button type="button" class="fav" data-slug="white-bean-shakshuka" aria-pressed="false" aria-label="Save White Bean Shakshuka to favorites">☆</button>
+            </div>
+            <div class="card-wrap" data-slug="pressure-cooker-lentil-bolognese" data-title="pressure cooker lentil bolognese" data-difficulty="easy">
+              <a class="card" href="pressure-cooker-lentil-bolognese.html">
+                <img src="https://lh3.googleusercontent.com/d/144PKfYm-Kn-zhtkIfwBIAtvTerso1U6B=w1600" alt="Bowl of penne with lentil bolognese and grated parmesan" />
+                <div class="card-body">
+                  <h2>Pressure Cooker Lentil Bolognese</h2>
+                  <p class="card-meta">Wednesday · 30 min total · Serves 2 · Easy</p>
+                </div>
+              </a>
+              <button type="button" class="fav" data-slug="pressure-cooker-lentil-bolognese" aria-pressed="false" aria-label="Save Pressure Cooker Lentil Bolognese to favorites">☆</button>
+            </div>
+            <div class="card-wrap" data-slug="air-fryer-chickpea-patties-with-tzatziki" data-title="air fryer chickpea patties with tzatziki" data-difficulty="easy">
+              <a class="card" href="air-fryer-chickpea-patties-with-tzatziki.html">
+                <img src="https://lh3.googleusercontent.com/d/1DpcN-WmH2OvDwenpTDpGY8l5F0M7hzxj=w1600" alt="Chickpea patties in flatbread with tzatziki and cucumber" />
+                <div class="card-body">
+                  <h2>Air Fryer Chickpea Patties with Tzatziki</h2>
+                  <p class="card-meta">Thursday · 25 min total · Serves 2 · Easy</p>
+                </div>
+              </a>
+              <button type="button" class="fav" data-slug="air-fryer-chickpea-patties-with-tzatziki" aria-pressed="false" aria-label="Save Air Fryer Chickpea Patties with Tzatziki to favorites">☆</button>
+            </div>
+            <div class="card-wrap" data-slug="sous-vide-chicken-with-lemon-broccoli-and-quinoa" data-title="sous vide chicken with lemon broccoli and quinoa" data-difficulty="easy">
+              <a class="card" href="sous-vide-chicken-with-lemon-broccoli-and-quinoa.html">
+                <img src="https://lh3.googleusercontent.com/d/1EbNTgjBpAaoXddwalsVATEIedEV5ztCv=w1600" alt="Sliced sous vide chicken with lemon broccoli and quinoa" />
+                <div class="card-body">
+                  <h2>Sous Vide Chicken with Lemon Broccoli and Quinoa</h2>
+                  <p class="card-meta">Friday · 70 min total · Serves 2 · Easy</p>
+                </div>
+              </a>
+              <button type="button" class="fav" data-slug="sous-vide-chicken-with-lemon-broccoli-and-quinoa" aria-pressed="false" aria-label="Save Sous Vide Chicken with Lemon Broccoli and Quinoa to favorites">☆</button>
+            </div>
+            <div class="card-wrap" data-slug="ninja-creami-protein-ice-cream" data-title="ninja creami protein ice cream" data-difficulty="easy">
+              <a class="card" href="ninja-creami-protein-ice-cream.html">
+                <img src="https://lh3.googleusercontent.com/d/1mAO_1GiVn_PRojzzDvJRXDjEqsWNQcYE=w1600" alt="Pint of vanilla protein ice cream with a spoon" />
+                <div class="card-body">
+                  <h2>Ninja Creami Protein Ice Cream</h2>
+                  <p class="card-meta">Any night · 5 min prep plus freeze · Serves 2 · Easy</p>
+                </div>
+              </a>
+              <button type="button" class="fav" data-slug="ninja-creami-protein-ice-cream" aria-pressed="false" aria-label="Save Ninja Creami Protein Ice Cream to favorites">☆</button>
+            </div>
+          </div>
+        </section>
         <div class="toolbar">
           <input id="search" class="search" type="search" placeholder="Search recipes" aria-label="Search recipes" />
           <div class="filters">
