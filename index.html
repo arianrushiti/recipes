@@ -160,7 +160,7 @@
       .fav[aria-pressed="true"] { color: var(--accent); }
 
       /* Main recipes section */
-      .main-section h2 {
+      section > h2 {
         font-family: ui-serif, "New York", Georgia, serif;
         font-size: 1.7rem; margin: 28px 0 0; font-weight: 700;
       }
@@ -182,7 +182,11 @@
       .week-panel .week-body { padding: 0 20px 20px; }
       .week-panel h3 { font-size: 1.1rem; color: var(--ink-soft); margin: 0; font-weight: 600; }
       .week-panel .cards { margin-top: 16px; }
-    </style>
+    
+      /* Category groups */
+      .cat-group h3 { font-size: 1.1rem; color: var(--ink-soft); margin: 24px 0 0; font-weight: 600; }
+      .cat-group .cards { margin-top: 16px; }
+</style>
   </head>
   <body>
     <div class="wrap">
@@ -190,9 +194,7 @@
         <div class="index-head">
           <h1>Recipes</h1>
         </div>
-        <section class="main-section" aria-label="All recipes">
-          <h2>All Recipes</h2>
-          <div class="toolbar">
+        <div class="toolbar">
           <input id="search" class="search" type="search" placeholder="Search recipes" aria-label="Search recipes" />
           <div class="filters">
             <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
@@ -202,191 +204,392 @@
           </div>
         </div>
         <p class="count" id="count"></p>
-        <div class="cards" id="main-cards">
-          <div class="card-wrap" data-slug="chipotle-steak-rice-bowl" data-title="chipotle steak rice bowl" data-difficulty="easy">
-            <a class="card" href="chipotle-steak-rice-bowl.html">
-              <img src="https://lh3.googleusercontent.com/d/12-LSIS1N_sVzjM7GP43NaMG23-fYwO63=w1600" alt="Sliced chipotle steak over cilantro lime rice with a lime wedge" />
-              <div class="card-body">
-                <h2>Chipotle Steak Rice Bowl</h2>
-                <p class="card-meta">35 min total · Serves 2 · Easy</p>
-              </div>
-            </a>
-            <button type="button" class="fav" data-slug="chipotle-steak-rice-bowl" aria-pressed="false" aria-label="Save Chipotle Steak Rice Bowl to favorites">☆</button>
-          </div>
-          <div class="card-wrap" data-slug="chipotle-chicken-rice-bowl" data-title="chipotle chicken rice bowl" data-difficulty="easy">
-            <a class="card" href="chipotle-chicken-rice-bowl.html">
-              <img src="https://lh3.googleusercontent.com/d/18dHLntzIhoQZ62AbQlHsL4_JLh_F6AnS=w1600" alt="Diced chipotle chicken over cilantro lime rice" />
-              <div class="card-body">
-                <h2>Chipotle Chicken Rice Bowl</h2>
-                <p class="card-meta">35 min total · Serves 2 · Easy</p>
-              </div>
-            </a>
-            <button type="button" class="fav" data-slug="chipotle-chicken-rice-bowl" aria-pressed="false" aria-label="Save Chipotle Chicken Rice Bowl to favorites">☆</button>
-          </div>
-          <div class="card-wrap" data-slug="viral-costco-chicken-rice" data-title="viral costco chicken rice" data-difficulty="easy">
-            <a class="card" href="viral-costco-chicken-rice.html">
-              <img src="https://lh3.googleusercontent.com/d/10hfjKLo2C3o1CVYjyZbJc8LJVsFedGfU=w1600" alt="Shredded rotisserie chicken folded into seasoned rice with green onions" />
-              <div class="card-body">
-                <h2>Viral Costco Chicken Rice</h2>
-                <p class="card-meta">30 min total · Serves 4 · Easy</p>
-              </div>
-            </a>
-            <button type="button" class="fav" data-slug="viral-costco-chicken-rice" aria-pressed="false" aria-label="Save Viral Costco Chicken Rice to favorites">☆</button>
-          </div>
-          <div class="card-wrap" data-slug="high-protein-baked-mac-and-cheese" data-title="high-protein baked mac and cheese" data-difficulty="medium">
-            <a class="card" href="high-protein-baked-mac-and-cheese.html">
-              <img src="https://lh3.googleusercontent.com/d/1wkNfjG5qsjWm_bbKe4UV7TD5KpbBo32e=w1600" alt="Baked cavatappi mac and cheese with a golden brown top in a 9x13 dish" />
-              <div class="card-body">
-                <h2>High-Protein Baked Mac and Cheese</h2>
-                <p class="card-meta">50 min total · Serves 12 · Medium</p>
-              </div>
-            </a>
-            <button type="button" class="fav" data-slug="high-protein-baked-mac-and-cheese" aria-pressed="false" aria-label="Save High-Protein Baked Mac and Cheese to favorites">☆</button>
-          </div>
-          <div class="card-wrap" data-slug="beef-and-broccoli" data-title="beef and broccoli" data-difficulty="easy">
-            <a class="card" href="beef-and-broccoli.html">
-              <img src="https://lh3.googleusercontent.com/d/1Fe_FdVs7pu9VWETojZ1HPNLYSqqJdpfJ=w1600" alt="Glossy beef and broccoli stir fry over white rice" />
-              <div class="card-body">
-                <h2>Beef and Broccoli</h2>
-                <p class="card-meta">30 min total · Serves 4 · Easy</p>
-              </div>
-            </a>
-            <button type="button" class="fav" data-slug="beef-and-broccoli" aria-pressed="false" aria-label="Save Beef and Broccoli to favorites">☆</button>
-          </div>
-        </div>
         <p class="empty" id="empty" hidden>No recipes match. Try a different search or filter.</p>
+
+        <!-- Current week: the week in progress. When a new week starts, move these cards into a new week panel under Past Weeks and put the new week here. -->
+        <section class="week-section" aria-label="Week of Dec 7">
+          <h2>Week of Dec 7</h2>
+          <div class="cards">
+            <div class="card-wrap" data-slug="pressure-cooker-chicken-and-rice-with-broccoli" data-title="pressure cooker chicken and rice with broccoli" data-difficulty="easy">
+                            <a class="card" href="pressure-cooker-chicken-and-rice-with-broccoli.html">
+                              <img src="https://lh3.googleusercontent.com/d/1nB5Qp26IZ8PKclpEkDJNAWGPuW_xSKCj=w1600" alt="Sliced chicken over jasmine rice with charred broccoli" />
+                              <div class="card-body">
+                                <h2>Pressure Cooker Chicken and Rice with Broccoli</h2>
+                                <p class="card-meta">Monday · 30 min total · Serves 2 · Easy</p>
+                              </div>
+                            </a>
+                            <button type="button" class="fav" data-slug="pressure-cooker-chicken-and-rice-with-broccoli" aria-pressed="false" aria-label="Save Pressure Cooker Chicken and Rice with Broccoli to favorites">☆</button>
+                          </div>
+            <div class="card-wrap" data-slug="air-fryer-turkey-meatballs-in-marinara-with-pasta" data-title="air fryer turkey meatballs in marinara with pasta" data-difficulty="easy">
+                            <a class="card" href="air-fryer-turkey-meatballs-in-marinara-with-pasta.html">
+                              <img src="https://lh3.googleusercontent.com/d/18dAdjoyE_4x-rrKOobEsHrhpRQVl55V2=w1600" alt="Turkey meatballs in marinara over penne with grated parmesan" />
+                              <div class="card-body">
+                                <h2>Air Fryer Turkey Meatballs in Marinara with Pasta</h2>
+                                <p class="card-meta">Tuesday · 30 min total · Serves 2 · Easy</p>
+                              </div>
+                            </a>
+                            <button type="button" class="fav" data-slug="air-fryer-turkey-meatballs-in-marinara-with-pasta" aria-pressed="false" aria-label="Save Air Fryer Turkey Meatballs in Marinara with Pasta to favorites">☆</button>
+                          </div>
+            <div class="card-wrap" data-slug="chicken-sausage-sheet-pan-with-potatoes-and-broccoli" data-title="chicken sausage sheet pan with potatoes and broccoli" data-difficulty="easy">
+                            <a class="card" href="chicken-sausage-sheet-pan-with-potatoes-and-broccoli.html">
+                              <img src="https://lh3.googleusercontent.com/d/1HjIiYtqKwuqsA0Wdm7DBu_mk9yX9lqIF=w1600" alt="Sliced chicken sausage with roasted potatoes and broccoli on a sheet pan" />
+                              <div class="card-body">
+                                <h2>Chicken Sausage Sheet Pan with Potatoes and Broccoli</h2>
+                                <p class="card-meta">Wednesday · 30 min total · Serves 2 · Easy</p>
+                              </div>
+                            </a>
+                            <button type="button" class="fav" data-slug="chicken-sausage-sheet-pan-with-potatoes-and-broccoli" aria-pressed="false" aria-label="Save Chicken Sausage Sheet Pan with Potatoes and Broccoli to favorites">☆</button>
+                          </div>
+            <div class="card-wrap" data-slug="chicken-egg-fried-rice" data-title="chicken egg fried rice" data-difficulty="easy">
+                            <a class="card" href="chicken-egg-fried-rice.html">
+                              <img src="https://lh3.googleusercontent.com/d/1Cs1CZUZ79EHJxXaD1olJ1rJIE8_t8YUT=w1600" alt="Chicken egg fried rice with mixed vegetables in a bowl" />
+                              <div class="card-body">
+                                <h2>Chicken Egg Fried Rice</h2>
+                                <p class="card-meta">Thursday · 20 min total · Serves 2 · Easy</p>
+                              </div>
+                            </a>
+                            <button type="button" class="fav" data-slug="chicken-egg-fried-rice" aria-pressed="false" aria-label="Save Chicken Egg Fried Rice to favorites">☆</button>
+                          </div>
+            <div class="card-wrap" data-slug="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes" data-title="sous vide steak with lemon broccoli and mashed potatoes" data-difficulty="easy">
+                            <a class="card" href="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes.html">
+                              <img src="https://lh3.googleusercontent.com/d/12R5w9hIdReUB3LBtO4SKkY3cC0RZhPT_=w1600" alt="Sliced sous vide steak with lemon broccoli and mashed potatoes" />
+                              <div class="card-body">
+                                <h2>Sous Vide Steak with Lemon Broccoli and Mashed Potatoes</h2>
+                                <p class="card-meta">Friday · 70 min total · Serves 2 · Easy</p>
+                              </div>
+                            </a>
+                            <button type="button" class="fav" data-slug="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes" aria-pressed="false" aria-label="Save Sous Vide Steak with Lemon Broccoli and Mashed Potatoes to favorites">☆</button>
+                          </div>
+            <div class="card-wrap" data-slug="ninja-creami-protein-ice-cream" data-title="ninja creami protein ice cream" data-difficulty="easy">
+                            <a class="card" href="ninja-creami-protein-ice-cream.html">
+                              <img src="https://lh3.googleusercontent.com/d/1mAO_1GiVn_PRojzzDvJRXDjEqsWNQcYE=w1600" alt="Pint of vanilla protein ice cream with a spoon" />
+                              <div class="card-body">
+                                <h2>Ninja Creami Protein Ice Cream</h2>
+                                <p class="card-meta">Any night · 5 min prep plus freeze · Serves 2 · Easy</p>
+                              </div>
+                            </a>
+                            <button type="button" class="fav" data-slug="ninja-creami-protein-ice-cream" aria-pressed="false" aria-label="Save Ninja Creami Protein Ice Cream to favorites">☆</button>
+                          </div>
+          </div>
         </section>
-        <details class="week-panel" open>
-          <summary><span>Weekly Recipes</span><span class="chev">▾</span></summary>
-          <div class="week-body">
-            <h3>Week of Dec 7</h3>
+
+        <section class="main-section" aria-label="All recipes">
+          <h2>All Recipes</h2>
+          <div class="cards">
+            <div class="card-wrap" data-slug="chipotle-steak-rice-bowl" data-title="chipotle steak rice bowl" data-difficulty="easy">
+                        <a class="card" href="chipotle-steak-rice-bowl.html">
+                          <img src="https://lh3.googleusercontent.com/d/12-LSIS1N_sVzjM7GP43NaMG23-fYwO63=w1600" alt="Sliced chipotle steak over cilantro lime rice with a lime wedge" />
+                          <div class="card-body">
+                            <h2>Chipotle Steak Rice Bowl</h2>
+                            <p class="card-meta">35 min total · Serves 2 · Easy</p>
+                          </div>
+                        </a>
+                        <button type="button" class="fav" data-slug="chipotle-steak-rice-bowl" aria-pressed="false" aria-label="Save Chipotle Steak Rice Bowl to favorites">☆</button>
+                      </div>
+            <div class="card-wrap" data-slug="chipotle-chicken-rice-bowl" data-title="chipotle chicken rice bowl" data-difficulty="easy">
+                        <a class="card" href="chipotle-chicken-rice-bowl.html">
+                          <img src="https://lh3.googleusercontent.com/d/18dHLntzIhoQZ62AbQlHsL4_JLh_F6AnS=w1600" alt="Diced chipotle chicken over cilantro lime rice" />
+                          <div class="card-body">
+                            <h2>Chipotle Chicken Rice Bowl</h2>
+                            <p class="card-meta">35 min total · Serves 2 · Easy</p>
+                          </div>
+                        </a>
+                        <button type="button" class="fav" data-slug="chipotle-chicken-rice-bowl" aria-pressed="false" aria-label="Save Chipotle Chicken Rice Bowl to favorites">☆</button>
+                      </div>
+            <div class="card-wrap" data-slug="viral-costco-chicken-rice" data-title="viral costco chicken rice" data-difficulty="easy">
+                        <a class="card" href="viral-costco-chicken-rice.html">
+                          <img src="https://lh3.googleusercontent.com/d/10hfjKLo2C3o1CVYjyZbJc8LJVsFedGfU=w1600" alt="Shredded rotisserie chicken folded into seasoned rice with green onions" />
+                          <div class="card-body">
+                            <h2>Viral Costco Chicken Rice</h2>
+                            <p class="card-meta">30 min total · Serves 4 · Easy</p>
+                          </div>
+                        </a>
+                        <button type="button" class="fav" data-slug="viral-costco-chicken-rice" aria-pressed="false" aria-label="Save Viral Costco Chicken Rice to favorites">☆</button>
+                      </div>
+            <div class="card-wrap" data-slug="high-protein-baked-mac-and-cheese" data-title="high-protein baked mac and cheese" data-difficulty="medium">
+                        <a class="card" href="high-protein-baked-mac-and-cheese.html">
+                          <img src="https://lh3.googleusercontent.com/d/1wkNfjG5qsjWm_bbKe4UV7TD5KpbBo32e=w1600" alt="Baked cavatappi mac and cheese with a golden brown top in a 9x13 dish" />
+                          <div class="card-body">
+                            <h2>High-Protein Baked Mac and Cheese</h2>
+                            <p class="card-meta">50 min total · Serves 12 · Medium</p>
+                          </div>
+                        </a>
+                        <button type="button" class="fav" data-slug="high-protein-baked-mac-and-cheese" aria-pressed="false" aria-label="Save High-Protein Baked Mac and Cheese to favorites">☆</button>
+                      </div>
+            <div class="card-wrap" data-slug="beef-and-broccoli" data-title="beef and broccoli" data-difficulty="easy">
+                        <a class="card" href="beef-and-broccoli.html">
+                          <img src="https://lh3.googleusercontent.com/d/1Fe_FdVs7pu9VWETojZ1HPNLYSqqJdpfJ=w1600" alt="Glossy beef and broccoli stir fry over white rice" />
+                          <div class="card-body">
+                            <h2>Beef and Broccoli</h2>
+                            <p class="card-meta">30 min total · Serves 4 · Easy</p>
+                          </div>
+                        </a>
+                        <button type="button" class="fav" data-slug="beef-and-broccoli" aria-pressed="false" aria-label="Save Beef and Broccoli to favorites">☆</button>
+                      </div>
+          </div>
+        </section>
+
+        <!-- Browse by category: recipes grouped by protein. Add a new recipe to its group here as well as to its week or All Recipes. -->
+        <section class="browse-section" aria-label="Browse by category">
+          <h2>Browse by Category</h2>
+          <div class="cat-group">
+            <h3>Chicken</h3>
             <div class="cards">
-              <div class="card-wrap" data-slug="pressure-cooker-chicken-and-rice-with-broccoli" data-title="pressure cooker chicken and rice with broccoli" data-difficulty="easy">
-                <a class="card" href="pressure-cooker-chicken-and-rice-with-broccoli.html">
-                  <img src="https://lh3.googleusercontent.com/d/1nB5Qp26IZ8PKclpEkDJNAWGPuW_xSKCj=w1600" alt="Sliced chicken over jasmine rice with charred broccoli" />
-                  <div class="card-body">
-                    <h2>Pressure Cooker Chicken and Rice with Broccoli</h2>
-                    <p class="card-meta">Monday · 30 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="pressure-cooker-chicken-and-rice-with-broccoli" aria-pressed="false" aria-label="Save Pressure Cooker Chicken and Rice with Broccoli to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="air-fryer-turkey-meatballs-in-marinara-with-pasta" data-title="air fryer turkey meatballs in marinara with pasta" data-difficulty="easy">
-                <a class="card" href="air-fryer-turkey-meatballs-in-marinara-with-pasta.html">
-                  <img src="https://lh3.googleusercontent.com/d/18dAdjoyE_4x-rrKOobEsHrhpRQVl55V2=w1600" alt="Turkey meatballs in marinara over penne with grated parmesan" />
-                  <div class="card-body">
-                    <h2>Air Fryer Turkey Meatballs in Marinara with Pasta</h2>
-                    <p class="card-meta">Tuesday · 30 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="air-fryer-turkey-meatballs-in-marinara-with-pasta" aria-pressed="false" aria-label="Save Air Fryer Turkey Meatballs in Marinara with Pasta to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="chicken-sausage-sheet-pan-with-potatoes-and-broccoli" data-title="chicken sausage sheet pan with potatoes and broccoli" data-difficulty="easy">
-                <a class="card" href="chicken-sausage-sheet-pan-with-potatoes-and-broccoli.html">
-                  <img src="https://lh3.googleusercontent.com/d/1HjIiYtqKwuqsA0Wdm7DBu_mk9yX9lqIF=w1600" alt="Sliced chicken sausage with roasted potatoes and broccoli on a sheet pan" />
-                  <div class="card-body">
-                    <h2>Chicken Sausage Sheet Pan with Potatoes and Broccoli</h2>
-                    <p class="card-meta">Wednesday · 30 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="chicken-sausage-sheet-pan-with-potatoes-and-broccoli" aria-pressed="false" aria-label="Save Chicken Sausage Sheet Pan with Potatoes and Broccoli to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="chicken-egg-fried-rice" data-title="chicken egg fried rice" data-difficulty="easy">
-                <a class="card" href="chicken-egg-fried-rice.html">
-                  <img src="https://lh3.googleusercontent.com/d/1Cs1CZUZ79EHJxXaD1olJ1rJIE8_t8YUT=w1600" alt="Chicken egg fried rice with mixed vegetables in a bowl" />
-                  <div class="card-body">
-                    <h2>Chicken Egg Fried Rice</h2>
-                    <p class="card-meta">Thursday · 20 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="chicken-egg-fried-rice" aria-pressed="false" aria-label="Save Chicken Egg Fried Rice to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes" data-title="sous vide steak with lemon broccoli and mashed potatoes" data-difficulty="easy">
-                <a class="card" href="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes.html">
-                  <img src="https://lh3.googleusercontent.com/d/12R5w9hIdReUB3LBtO4SKkY3cC0RZhPT_=w1600" alt="Sliced sous vide steak with lemon broccoli and mashed potatoes" />
-                  <div class="card-body">
-                    <h2>Sous Vide Steak with Lemon Broccoli and Mashed Potatoes</h2>
-                    <p class="card-meta">Friday · 70 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes" aria-pressed="false" aria-label="Save Sous Vide Steak with Lemon Broccoli and Mashed Potatoes to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="ninja-creami-protein-ice-cream" data-title="ninja creami protein ice cream" data-difficulty="easy">
-                <a class="card" href="ninja-creami-protein-ice-cream.html">
-                  <img src="https://lh3.googleusercontent.com/d/1mAO_1GiVn_PRojzzDvJRXDjEqsWNQcYE=w1600" alt="Pint of vanilla protein ice cream with a spoon" />
-                  <div class="card-body">
-                    <h2>Ninja Creami Protein Ice Cream</h2>
-                    <p class="card-meta">Any night · 5 min prep plus freeze · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="ninja-creami-protein-ice-cream" aria-pressed="false" aria-label="Save Ninja Creami Protein Ice Cream to favorites">☆</button>
-              </div>
-            </div>
-            <h3>Week of Nov 30</h3>
-            <div class="cards">
-              <div class="card-wrap" data-slug="marinated-broccoli-and-crispy-tofu-bowls" data-title="marinated broccoli and crispy tofu bowls" data-difficulty="easy">
-                <a class="card" href="marinated-broccoli-and-crispy-tofu-bowls.html">
-                  <img src="https://lh3.googleusercontent.com/d/17crShFpkjd8AGuvXhXQuQagC8HvfaN0n=w1600" alt="Rice bowl with crispy tofu, marinated broccoli and edamame" />
-                  <div class="card-body">
-                    <h2>Marinated Broccoli and Crispy Tofu Bowls</h2>
-                    <p class="card-meta">Monday · 25 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="marinated-broccoli-and-crispy-tofu-bowls" aria-pressed="false" aria-label="Save Marinated Broccoli and Crispy Tofu Bowls to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="white-bean-shakshuka" data-title="white bean shakshuka" data-difficulty="easy">
-                <a class="card" href="white-bean-shakshuka.html">
-                  <img src="https://lh3.googleusercontent.com/d/1e971BGgu8_ehv0LskUHAvhbkFD-SSYCE=w1600" alt="Shakshuka with poached eggs, white beans and feta in a pan" />
-                  <div class="card-body">
-                    <h2>White Bean Shakshuka</h2>
-                    <p class="card-meta">Tuesday · 20 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="white-bean-shakshuka" aria-pressed="false" aria-label="Save White Bean Shakshuka to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="pressure-cooker-lentil-bolognese" data-title="pressure cooker lentil bolognese" data-difficulty="easy">
-                <a class="card" href="pressure-cooker-lentil-bolognese.html">
-                  <img src="https://lh3.googleusercontent.com/d/144PKfYm-Kn-zhtkIfwBIAtvTerso1U6B=w1600" alt="Bowl of penne with lentil bolognese and grated parmesan" />
-                  <div class="card-body">
-                    <h2>Pressure Cooker Lentil Bolognese</h2>
-                    <p class="card-meta">Wednesday · 30 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="pressure-cooker-lentil-bolognese" aria-pressed="false" aria-label="Save Pressure Cooker Lentil Bolognese to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="air-fryer-chickpea-patties-with-tzatziki" data-title="air fryer chickpea patties with tzatziki" data-difficulty="easy">
-                <a class="card" href="air-fryer-chickpea-patties-with-tzatziki.html">
-                  <img src="https://lh3.googleusercontent.com/d/1DpcN-WmH2OvDwenpTDpGY8l5F0M7hzxj=w1600" alt="Chickpea patties in flatbread with tzatziki and cucumber" />
-                  <div class="card-body">
-                    <h2>Air Fryer Chickpea Patties with Tzatziki</h2>
-                    <p class="card-meta">Thursday · 25 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="air-fryer-chickpea-patties-with-tzatziki" aria-pressed="false" aria-label="Save Air Fryer Chickpea Patties with Tzatziki to favorites">☆</button>
-              </div>
+              <div class="card-wrap" data-slug="chipotle-chicken-rice-bowl" data-title="chipotle chicken rice bowl" data-difficulty="easy">
+                          <a class="card" href="chipotle-chicken-rice-bowl.html">
+                            <img src="https://lh3.googleusercontent.com/d/18dHLntzIhoQZ62AbQlHsL4_JLh_F6AnS=w1600" alt="Diced chipotle chicken over cilantro lime rice" />
+                            <div class="card-body">
+                              <h2>Chipotle Chicken Rice Bowl</h2>
+                              <p class="card-meta">35 min total · Serves 2 · Easy</p>
+                            </div>
+                          </a>
+                          <button type="button" class="fav" data-slug="chipotle-chicken-rice-bowl" aria-pressed="false" aria-label="Save Chipotle Chicken Rice Bowl to favorites">☆</button>
+                        </div>
+              <div class="card-wrap" data-slug="viral-costco-chicken-rice" data-title="viral costco chicken rice" data-difficulty="easy">
+                          <a class="card" href="viral-costco-chicken-rice.html">
+                            <img src="https://lh3.googleusercontent.com/d/10hfjKLo2C3o1CVYjyZbJc8LJVsFedGfU=w1600" alt="Shredded rotisserie chicken folded into seasoned rice with green onions" />
+                            <div class="card-body">
+                              <h2>Viral Costco Chicken Rice</h2>
+                              <p class="card-meta">30 min total · Serves 4 · Easy</p>
+                            </div>
+                          </a>
+                          <button type="button" class="fav" data-slug="viral-costco-chicken-rice" aria-pressed="false" aria-label="Save Viral Costco Chicken Rice to favorites">☆</button>
+                        </div>
               <div class="card-wrap" data-slug="sous-vide-chicken-with-lemon-broccoli-and-quinoa" data-title="sous vide chicken with lemon broccoli and quinoa" data-difficulty="easy">
-                <a class="card" href="sous-vide-chicken-with-lemon-broccoli-and-quinoa.html">
-                  <img src="https://lh3.googleusercontent.com/d/1EbNTgjBpAaoXddwalsVATEIedEV5ztCv=w1600" alt="Sliced sous vide chicken with lemon broccoli and quinoa" />
-                  <div class="card-body">
-                    <h2>Sous Vide Chicken with Lemon Broccoli and Quinoa</h2>
-                    <p class="card-meta">Friday · 70 min total · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="sous-vide-chicken-with-lemon-broccoli-and-quinoa" aria-pressed="false" aria-label="Save Sous Vide Chicken with Lemon Broccoli and Quinoa to favorites">☆</button>
-              </div>
-              <div class="card-wrap" data-slug="ninja-creami-protein-ice-cream" data-title="ninja creami protein ice cream" data-difficulty="easy">
-                <a class="card" href="ninja-creami-protein-ice-cream.html">
-                  <img src="https://lh3.googleusercontent.com/d/1mAO_1GiVn_PRojzzDvJRXDjEqsWNQcYE=w1600" alt="Pint of vanilla protein ice cream with a spoon" />
-                  <div class="card-body">
-                    <h2>Ninja Creami Protein Ice Cream</h2>
-                    <p class="card-meta">Any night · 5 min prep plus freeze · Serves 2 · Easy</p>
-                  </div>
-                </a>
-                <button type="button" class="fav" data-slug="ninja-creami-protein-ice-cream" aria-pressed="false" aria-label="Save Ninja Creami Protein Ice Cream to favorites">☆</button>
-              </div>
+                              <a class="card" href="sous-vide-chicken-with-lemon-broccoli-and-quinoa.html">
+                                <img src="https://lh3.googleusercontent.com/d/1EbNTgjBpAaoXddwalsVATEIedEV5ztCv=w1600" alt="Sliced sous vide chicken with lemon broccoli and quinoa" />
+                                <div class="card-body">
+                                  <h2>Sous Vide Chicken with Lemon Broccoli and Quinoa</h2>
+                                  <p class="card-meta">Friday · 70 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="sous-vide-chicken-with-lemon-broccoli-and-quinoa" aria-pressed="false" aria-label="Save Sous Vide Chicken with Lemon Broccoli and Quinoa to favorites">☆</button>
+                            </div>
+              <div class="card-wrap" data-slug="pressure-cooker-chicken-and-rice-with-broccoli" data-title="pressure cooker chicken and rice with broccoli" data-difficulty="easy">
+                              <a class="card" href="pressure-cooker-chicken-and-rice-with-broccoli.html">
+                                <img src="https://lh3.googleusercontent.com/d/1nB5Qp26IZ8PKclpEkDJNAWGPuW_xSKCj=w1600" alt="Sliced chicken over jasmine rice with charred broccoli" />
+                                <div class="card-body">
+                                  <h2>Pressure Cooker Chicken and Rice with Broccoli</h2>
+                                  <p class="card-meta">Monday · 30 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="pressure-cooker-chicken-and-rice-with-broccoli" aria-pressed="false" aria-label="Save Pressure Cooker Chicken and Rice with Broccoli to favorites">☆</button>
+                            </div>
+              <div class="card-wrap" data-slug="chicken-egg-fried-rice" data-title="chicken egg fried rice" data-difficulty="easy">
+                              <a class="card" href="chicken-egg-fried-rice.html">
+                                <img src="https://lh3.googleusercontent.com/d/1Cs1CZUZ79EHJxXaD1olJ1rJIE8_t8YUT=w1600" alt="Chicken egg fried rice with mixed vegetables in a bowl" />
+                                <div class="card-body">
+                                  <h2>Chicken Egg Fried Rice</h2>
+                                  <p class="card-meta">Thursday · 20 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="chicken-egg-fried-rice" aria-pressed="false" aria-label="Save Chicken Egg Fried Rice to favorites">☆</button>
+                            </div>
+              <div class="card-wrap" data-slug="chicken-sausage-sheet-pan-with-potatoes-and-broccoli" data-title="chicken sausage sheet pan with potatoes and broccoli" data-difficulty="easy">
+                              <a class="card" href="chicken-sausage-sheet-pan-with-potatoes-and-broccoli.html">
+                                <img src="https://lh3.googleusercontent.com/d/1HjIiYtqKwuqsA0Wdm7DBu_mk9yX9lqIF=w1600" alt="Sliced chicken sausage with roasted potatoes and broccoli on a sheet pan" />
+                                <div class="card-body">
+                                  <h2>Chicken Sausage Sheet Pan with Potatoes and Broccoli</h2>
+                                  <p class="card-meta">Wednesday · 30 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="chicken-sausage-sheet-pan-with-potatoes-and-broccoli" aria-pressed="false" aria-label="Save Chicken Sausage Sheet Pan with Potatoes and Broccoli to favorites">☆</button>
+                            </div>
             </div>
           </div>
-        </details>
+          <div class="cat-group">
+            <h3>Vegetarian</h3>
+            <div class="cards">
+              <div class="card-wrap" data-slug="high-protein-baked-mac-and-cheese" data-title="high-protein baked mac and cheese" data-difficulty="medium">
+                          <a class="card" href="high-protein-baked-mac-and-cheese.html">
+                            <img src="https://lh3.googleusercontent.com/d/1wkNfjG5qsjWm_bbKe4UV7TD5KpbBo32e=w1600" alt="Baked cavatappi mac and cheese with a golden brown top in a 9x13 dish" />
+                            <div class="card-body">
+                              <h2>High-Protein Baked Mac and Cheese</h2>
+                              <p class="card-meta">50 min total · Serves 12 · Medium</p>
+                            </div>
+                          </a>
+                          <button type="button" class="fav" data-slug="high-protein-baked-mac-and-cheese" aria-pressed="false" aria-label="Save High-Protein Baked Mac and Cheese to favorites">☆</button>
+                        </div>
+              <div class="card-wrap" data-slug="marinated-broccoli-and-crispy-tofu-bowls" data-title="marinated broccoli and crispy tofu bowls" data-difficulty="easy">
+                              <a class="card" href="marinated-broccoli-and-crispy-tofu-bowls.html">
+                                <img src="https://lh3.googleusercontent.com/d/17crShFpkjd8AGuvXhXQuQagC8HvfaN0n=w1600" alt="Rice bowl with crispy tofu, marinated broccoli and edamame" />
+                                <div class="card-body">
+                                  <h2>Marinated Broccoli and Crispy Tofu Bowls</h2>
+                                  <p class="card-meta">Monday · 25 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="marinated-broccoli-and-crispy-tofu-bowls" aria-pressed="false" aria-label="Save Marinated Broccoli and Crispy Tofu Bowls to favorites">☆</button>
+                            </div>
+              <div class="card-wrap" data-slug="white-bean-shakshuka" data-title="white bean shakshuka" data-difficulty="easy">
+                              <a class="card" href="white-bean-shakshuka.html">
+                                <img src="https://lh3.googleusercontent.com/d/1e971BGgu8_ehv0LskUHAvhbkFD-SSYCE=w1600" alt="Shakshuka with poached eggs, white beans and feta in a pan" />
+                                <div class="card-body">
+                                  <h2>White Bean Shakshuka</h2>
+                                  <p class="card-meta">Tuesday · 20 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="white-bean-shakshuka" aria-pressed="false" aria-label="Save White Bean Shakshuka to favorites">☆</button>
+                            </div>
+              <div class="card-wrap" data-slug="pressure-cooker-lentil-bolognese" data-title="pressure cooker lentil bolognese" data-difficulty="easy">
+                              <a class="card" href="pressure-cooker-lentil-bolognese.html">
+                                <img src="https://lh3.googleusercontent.com/d/144PKfYm-Kn-zhtkIfwBIAtvTerso1U6B=w1600" alt="Bowl of penne with lentil bolognese and grated parmesan" />
+                                <div class="card-body">
+                                  <h2>Pressure Cooker Lentil Bolognese</h2>
+                                  <p class="card-meta">Wednesday · 30 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="pressure-cooker-lentil-bolognese" aria-pressed="false" aria-label="Save Pressure Cooker Lentil Bolognese to favorites">☆</button>
+                            </div>
+              <div class="card-wrap" data-slug="air-fryer-chickpea-patties-with-tzatziki" data-title="air fryer chickpea patties with tzatziki" data-difficulty="easy">
+                              <a class="card" href="air-fryer-chickpea-patties-with-tzatziki.html">
+                                <img src="https://lh3.googleusercontent.com/d/1DpcN-WmH2OvDwenpTDpGY8l5F0M7hzxj=w1600" alt="Chickpea patties in flatbread with tzatziki and cucumber" />
+                                <div class="card-body">
+                                  <h2>Air Fryer Chickpea Patties with Tzatziki</h2>
+                                  <p class="card-meta">Thursday · 25 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="air-fryer-chickpea-patties-with-tzatziki" aria-pressed="false" aria-label="Save Air Fryer Chickpea Patties with Tzatziki to favorites">☆</button>
+                            </div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <h3>Beef</h3>
+            <div class="cards">
+              <div class="card-wrap" data-slug="chipotle-steak-rice-bowl" data-title="chipotle steak rice bowl" data-difficulty="easy">
+                          <a class="card" href="chipotle-steak-rice-bowl.html">
+                            <img src="https://lh3.googleusercontent.com/d/12-LSIS1N_sVzjM7GP43NaMG23-fYwO63=w1600" alt="Sliced chipotle steak over cilantro lime rice with a lime wedge" />
+                            <div class="card-body">
+                              <h2>Chipotle Steak Rice Bowl</h2>
+                              <p class="card-meta">35 min total · Serves 2 · Easy</p>
+                            </div>
+                          </a>
+                          <button type="button" class="fav" data-slug="chipotle-steak-rice-bowl" aria-pressed="false" aria-label="Save Chipotle Steak Rice Bowl to favorites">☆</button>
+                        </div>
+              <div class="card-wrap" data-slug="beef-and-broccoli" data-title="beef and broccoli" data-difficulty="easy">
+                          <a class="card" href="beef-and-broccoli.html">
+                            <img src="https://lh3.googleusercontent.com/d/1Fe_FdVs7pu9VWETojZ1HPNLYSqqJdpfJ=w1600" alt="Glossy beef and broccoli stir fry over white rice" />
+                            <div class="card-body">
+                              <h2>Beef and Broccoli</h2>
+                              <p class="card-meta">30 min total · Serves 4 · Easy</p>
+                            </div>
+                          </a>
+                          <button type="button" class="fav" data-slug="beef-and-broccoli" aria-pressed="false" aria-label="Save Beef and Broccoli to favorites">☆</button>
+                        </div>
+              <div class="card-wrap" data-slug="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes" data-title="sous vide steak with lemon broccoli and mashed potatoes" data-difficulty="easy">
+                              <a class="card" href="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes.html">
+                                <img src="https://lh3.googleusercontent.com/d/12R5w9hIdReUB3LBtO4SKkY3cC0RZhPT_=w1600" alt="Sliced sous vide steak with lemon broccoli and mashed potatoes" />
+                                <div class="card-body">
+                                  <h2>Sous Vide Steak with Lemon Broccoli and Mashed Potatoes</h2>
+                                  <p class="card-meta">Friday · 70 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="sous-vide-steak-with-lemon-broccoli-and-mashed-potatoes" aria-pressed="false" aria-label="Save Sous Vide Steak with Lemon Broccoli and Mashed Potatoes to favorites">☆</button>
+                            </div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <h3>Turkey</h3>
+            <div class="cards">
+              <div class="card-wrap" data-slug="air-fryer-turkey-meatballs-in-marinara-with-pasta" data-title="air fryer turkey meatballs in marinara with pasta" data-difficulty="easy">
+                              <a class="card" href="air-fryer-turkey-meatballs-in-marinara-with-pasta.html">
+                                <img src="https://lh3.googleusercontent.com/d/18dAdjoyE_4x-rrKOobEsHrhpRQVl55V2=w1600" alt="Turkey meatballs in marinara over penne with grated parmesan" />
+                                <div class="card-body">
+                                  <h2>Air Fryer Turkey Meatballs in Marinara with Pasta</h2>
+                                  <p class="card-meta">Tuesday · 30 min total · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="air-fryer-turkey-meatballs-in-marinara-with-pasta" aria-pressed="false" aria-label="Save Air Fryer Turkey Meatballs in Marinara with Pasta to favorites">☆</button>
+                            </div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <h3>Dessert</h3>
+            <div class="cards">
+              <div class="card-wrap" data-slug="ninja-creami-protein-ice-cream" data-title="ninja creami protein ice cream" data-difficulty="easy">
+                              <a class="card" href="ninja-creami-protein-ice-cream.html">
+                                <img src="https://lh3.googleusercontent.com/d/1mAO_1GiVn_PRojzzDvJRXDjEqsWNQcYE=w1600" alt="Pint of vanilla protein ice cream with a spoon" />
+                                <div class="card-body">
+                                  <h2>Ninja Creami Protein Ice Cream</h2>
+                                  <p class="card-meta">Any night · 5 min prep plus freeze · Serves 2 · Easy</p>
+                                </div>
+                              </a>
+                              <button type="button" class="fav" data-slug="ninja-creami-protein-ice-cream" aria-pressed="false" aria-label="Save Ninja Creami Protein Ice Cream to favorites">☆</button>
+                            </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="past-section" aria-label="Past weeks">
+          <h2>Past Weeks</h2>
+          <!-- Each past week gets its own panel here. -->
+          <details class="week-panel">
+            <summary><span>Week of Nov 30</span><span class="chev">▾</span></summary>
+            <div class="week-body">
+              <div class="cards">
+                <div class="card-wrap" data-slug="marinated-broccoli-and-crispy-tofu-bowls" data-title="marinated broccoli and crispy tofu bowls" data-difficulty="easy">
+                                <a class="card" href="marinated-broccoli-and-crispy-tofu-bowls.html">
+                                  <img src="https://lh3.googleusercontent.com/d/17crShFpkjd8AGuvXhXQuQagC8HvfaN0n=w1600" alt="Rice bowl with crispy tofu, marinated broccoli and edamame" />
+                                  <div class="card-body">
+                                    <h2>Marinated Broccoli and Crispy Tofu Bowls</h2>
+                                    <p class="card-meta">Monday · 25 min total · Serves 2 · Easy</p>
+                                  </div>
+                                </a>
+                                <button type="button" class="fav" data-slug="marinated-broccoli-and-crispy-tofu-bowls" aria-pressed="false" aria-label="Save Marinated Broccoli and Crispy Tofu Bowls to favorites">☆</button>
+                              </div>
+                <div class="card-wrap" data-slug="white-bean-shakshuka" data-title="white bean shakshuka" data-difficulty="easy">
+                                <a class="card" href="white-bean-shakshuka.html">
+                                  <img src="https://lh3.googleusercontent.com/d/1e971BGgu8_ehv0LskUHAvhbkFD-SSYCE=w1600" alt="Shakshuka with poached eggs, white beans and feta in a pan" />
+                                  <div class="card-body">
+                                    <h2>White Bean Shakshuka</h2>
+                                    <p class="card-meta">Tuesday · 20 min total · Serves 2 · Easy</p>
+                                  </div>
+                                </a>
+                                <button type="button" class="fav" data-slug="white-bean-shakshuka" aria-pressed="false" aria-label="Save White Bean Shakshuka to favorites">☆</button>
+                              </div>
+                <div class="card-wrap" data-slug="pressure-cooker-lentil-bolognese" data-title="pressure cooker lentil bolognese" data-difficulty="easy">
+                                <a class="card" href="pressure-cooker-lentil-bolognese.html">
+                                  <img src="https://lh3.googleusercontent.com/d/144PKfYm-Kn-zhtkIfwBIAtvTerso1U6B=w1600" alt="Bowl of penne with lentil bolognese and grated parmesan" />
+                                  <div class="card-body">
+                                    <h2>Pressure Cooker Lentil Bolognese</h2>
+                                    <p class="card-meta">Wednesday · 30 min total · Serves 2 · Easy</p>
+                                  </div>
+                                </a>
+                                <button type="button" class="fav" data-slug="pressure-cooker-lentil-bolognese" aria-pressed="false" aria-label="Save Pressure Cooker Lentil Bolognese to favorites">☆</button>
+                              </div>
+                <div class="card-wrap" data-slug="air-fryer-chickpea-patties-with-tzatziki" data-title="air fryer chickpea patties with tzatziki" data-difficulty="easy">
+                                <a class="card" href="air-fryer-chickpea-patties-with-tzatziki.html">
+                                  <img src="https://lh3.googleusercontent.com/d/1DpcN-WmH2OvDwenpTDpGY8l5F0M7hzxj=w1600" alt="Chickpea patties in flatbread with tzatziki and cucumber" />
+                                  <div class="card-body">
+                                    <h2>Air Fryer Chickpea Patties with Tzatziki</h2>
+                                    <p class="card-meta">Thursday · 25 min total · Serves 2 · Easy</p>
+                                  </div>
+                                </a>
+                                <button type="button" class="fav" data-slug="air-fryer-chickpea-patties-with-tzatziki" aria-pressed="false" aria-label="Save Air Fryer Chickpea Patties with Tzatziki to favorites">☆</button>
+                              </div>
+                <div class="card-wrap" data-slug="sous-vide-chicken-with-lemon-broccoli-and-quinoa" data-title="sous vide chicken with lemon broccoli and quinoa" data-difficulty="easy">
+                                <a class="card" href="sous-vide-chicken-with-lemon-broccoli-and-quinoa.html">
+                                  <img src="https://lh3.googleusercontent.com/d/1EbNTgjBpAaoXddwalsVATEIedEV5ztCv=w1600" alt="Sliced sous vide chicken with lemon broccoli and quinoa" />
+                                  <div class="card-body">
+                                    <h2>Sous Vide Chicken with Lemon Broccoli and Quinoa</h2>
+                                    <p class="card-meta">Friday · 70 min total · Serves 2 · Easy</p>
+                                  </div>
+                                </a>
+                                <button type="button" class="fav" data-slug="sous-vide-chicken-with-lemon-broccoli-and-quinoa" aria-pressed="false" aria-label="Save Sous Vide Chicken with Lemon Broccoli and Quinoa to favorites">☆</button>
+                              </div>
+                <div class="card-wrap" data-slug="ninja-creami-protein-ice-cream" data-title="ninja creami protein ice cream" data-difficulty="easy">
+                                <a class="card" href="ninja-creami-protein-ice-cream.html">
+                                  <img src="https://lh3.googleusercontent.com/d/1mAO_1GiVn_PRojzzDvJRXDjEqsWNQcYE=w1600" alt="Pint of vanilla protein ice cream with a spoon" />
+                                  <div class="card-body">
+                                    <h2>Ninja Creami Protein Ice Cream</h2>
+                                    <p class="card-meta">Any night · 5 min prep plus freeze · Serves 2 · Easy</p>
+                                  </div>
+                                </a>
+                                <button type="button" class="fav" data-slug="ninja-creami-protein-ice-cream" aria-pressed="false" aria-label="Save Ninja Creami Protein Ice Cream to favorites">☆</button>
+                              </div>
+              </div>
+            </div>
+          </details>
+        </section>
       </main>
     </div>
 
@@ -410,6 +613,7 @@
           });
         }
         function apply() {
+          var seen = {};
           var shown = 0;
           wraps.forEach(function (w) {
             var ok = true;
@@ -417,14 +621,32 @@
             if (difficulty !== 'all' && w.getAttribute('data-difficulty') !== difficulty) ok = false;
             if (favOnly && favs.indexOf(w.getAttribute('data-slug')) === -1) ok = false;
             w.hidden = !ok;
-            if (ok) shown += 1;
+            if (ok) {
+              var slug = w.getAttribute('data-slug');
+              if (!seen[slug]) { seen[slug] = true; shown += 1; }
+            }
           });
           countEl.textContent = shown + (shown === 1 ? ' recipe' : ' recipes');
           emptyEl.hidden = shown !== 0;
+          document.querySelectorAll('.cat-group').forEach(function (g) {
+            var any = Array.prototype.slice.call(g.querySelectorAll('.card-wrap')).some(function (w) { return !w.hidden; });
+            g.hidden = !any;
+          });
+          document.querySelectorAll('main section, main details.week-panel').forEach(function (sec) {
+            var cs = sec.querySelectorAll('.card-wrap');
+            if (!cs.length) return;
+            var any = Array.prototype.slice.call(cs).some(function (w) { return !w.hidden; });
+            sec.hidden = !any;
+          });
+          if (query) {
+            document.querySelectorAll('.week-panel').forEach(function (p) {
+              var any = Array.prototype.slice.call(p.querySelectorAll('.card-wrap')).some(function (w) { return !w.hidden; });
+              if (any) p.open = true;
+            });
+          }
         }
         document.getElementById('search').addEventListener('input', function (e) {
           query = e.target.value.trim().toLowerCase();
-          if (query) document.querySelector('.week-panel').open = true;
           apply();
         });
         document.querySelectorAll('[data-filter]').forEach(function (b) {
